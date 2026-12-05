@@ -2,7 +2,7 @@
 
 A sorting algorithm visualizer. The array is drawn as bars, and you can watch the algorithm work step by step: what is being compared, what gets swapped, and why.
 
-**Live demo:** https://ardikson.github.io/algo-explorer/
+**Live demo:** https://ardikson.github.io/algoexplorer/
 
 ![AlgoExplorer](docs/screenshot.png)
 
