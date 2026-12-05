@@ -3,5 +3,5 @@ import type { AlgorithmInfo } from './types'
 
 export const algorithms: AlgorithmInfo[] = [bubbleSortInfo]
 
-// Появятся в следующих версиях
+// coming in the next versions
 export const upcoming = ['Insertion sort', 'Merge sort']

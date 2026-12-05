@@ -16,16 +16,16 @@ export function Header({ algorithmName }: Props) {
         </div>
         <div>
           <h1>AlgoExplorer</h1>
-          <p>Смотри, как алгоритм работает шаг за шагом</p>
+          <p>Watch how an algorithm works, step by step</p>
         </div>
       </div>
 
-      <nav className="tabs" aria-label="Алгоритмы">
+      <nav className="tabs" aria-label="Algorithms">
         <button className="tab tab-active">{algorithmName}</button>
         {upcoming.map((name) => (
-          <button key={name} className="tab" disabled title="Скоро">
+          <button key={name} className="tab" disabled title="Coming soon">
             {name}
-            <span className="soon">скоро</span>
+            <span className="soon">soon</span>
           </button>
         ))}
       </nav>

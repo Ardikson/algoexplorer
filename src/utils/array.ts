@@ -9,7 +9,7 @@ export function isSorted(arr: number[]): boolean {
   return true
 }
 
-// Проверяем, что после сортировки остались те же самые числа
+// makes sure sorting didn't lose or add any numbers
 export function sameElements(a: number[], b: number[]): boolean {
   if (a.length !== b.length) return false
   const x = [...a].sort((p, q) => p - q)

@@ -19,7 +19,7 @@ export function BarChart({ step, maxValue }: Props) {
   const showValues = step.array.length <= 30
 
   return (
-    <div className="chart" role="img" aria-label="Массив в виде столбиков">
+    <div className="chart" role="img" aria-label="Array shown as bars">
       <div className="chart-grid" aria-hidden />
       <div className="bars">
         {step.array.map((value, i) => (

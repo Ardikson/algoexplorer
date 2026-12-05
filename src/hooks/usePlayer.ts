@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 
-// Скорость 1…10 -> задержка между кадрами.
-// Шкала нелинейная, иначе на высоких скоростях разницы почти не видно.
+// Speed 1…10 -> delay between frames.
+// The scale is non-linear, otherwise high speeds feel the same.
 export function speedToDelay(speed: number): number {
   return Math.round(900 / Math.pow(1.6, speed - 1))
 }
@@ -12,7 +12,7 @@ export function usePlayer(totalSteps: number, speed: number) {
 
   const lastIndex = Math.max(totalSteps - 1, 0)
   const finished = index >= lastIndex
-  // Дошли до конца — считаем, что воспроизведение остановилось
+  // reaching the last step means playback is over
   const isPlaying = playing && !finished
 
   useEffect(() => {

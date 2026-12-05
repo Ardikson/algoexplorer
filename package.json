@@ -25,5 +25,5 @@
     "vite": "^8.4.0",
     "vitest": "^4.1.12"
   },
-  "description": "Пошаговый визуализатор алгоритмов сортировки"
+  "description": "Step-by-step sorting algorithm visualizer"
 }

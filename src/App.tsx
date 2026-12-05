@@ -22,8 +22,8 @@ export default function App() {
   const [input, setInput] = useState(() => randomArray(DEFAULT_SIZE))
   const [speed, setSpeed] = useState(5)
 
-  // Все шаги считаются один раз при смене массива.
-  // Анимация дальше только переключает индекс текущего шага.
+  // All steps are computed once when the array changes.
+  // The animation only moves the current step index.
   const steps = useMemo(() => algorithm.run(input), [algorithm, input])
   const player = usePlayer(steps.length, speed)
   const step = steps[player.index]
@@ -53,7 +53,7 @@ export default function App() {
         else player.play()
       } else if (e.key === 'ArrowRight') player.stepForward()
       else if (e.key === 'ArrowLeft') player.stepBack()
-      else if (e.key.toLowerCase() === 'r' || e.key.toLowerCase() === 'к') player.reset()
+      else if (e.key.toLowerCase() === 'r') player.reset()
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)

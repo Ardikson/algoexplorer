@@ -21,14 +21,14 @@ export function bubbleSort(input: number[]): SortStep[] {
     })
   }
 
-  record('start', [], 'Исходный массив. Нажми «Start», чтобы начать сортировку.', -1)
+  record('start', [], 'Initial array. Press Start to begin sorting.', -1)
 
   for (let i = 0; i < n - 1; i++) {
     let swapped = false
 
     for (let j = 0; j < n - 1 - i; j++) {
       comparisons++
-      record('compare', [j, j + 1], `Сравниваем ${arr[j]} и ${arr[j + 1]}.`, 2)
+      record('compare', [j, j + 1], `Comparing ${arr[j]} and ${arr[j + 1]}.`, 2)
 
       if (arr[j] > arr[j + 1]) {
         ;[arr[j], arr[j + 1]] = [arr[j + 1], arr[j]]
@@ -37,14 +37,14 @@ export function bubbleSort(input: number[]): SortStep[] {
         record(
           'swap',
           [j, j + 1],
-          `${arr[j + 1]} больше ${arr[j]}, поэтому меняем их местами.`,
+          `${arr[j + 1]} is greater than ${arr[j]}, so we swap them.`,
           3,
         )
       } else {
         record(
           'keep',
           [j, j + 1],
-          `${arr[j]} ≤ ${arr[j + 1]} — порядок правильный, идём дальше.`,
+          `${arr[j]} ≤ ${arr[j + 1]} — already in order, moving on.`,
           1,
         )
       }
@@ -55,7 +55,7 @@ export function bubbleSort(input: number[]): SortStep[] {
     record(
       'mark-sorted',
       [last],
-      `Проход ${i + 1} завершён: ${arr[last]} «всплыл» и занял своё место.`,
+      `Pass ${i + 1} finished: ${arr[last]} bubbled up to its final position.`,
       4,
     )
 
@@ -64,7 +64,7 @@ export function bubbleSort(input: number[]): SortStep[] {
       record(
         'early-exit',
         [],
-        'За весь проход не было ни одной перестановки — значит, массив уже отсортирован.',
+        'No swaps during the whole pass — the array is already sorted.',
         5,
       )
       break
@@ -72,7 +72,7 @@ export function bubbleSort(input: number[]): SortStep[] {
   }
 
   for (let k = 0; k < n; k++) sorted.add(k)
-  record('done', [], `Готово! ${comparisons} сравнений и ${swaps} перестановок.`, -1)
+  record('done', [], `Done! ${comparisons} comparisons and ${swaps} swaps.`, -1)
 
   return steps
 }
@@ -81,15 +81,15 @@ export const bubbleSortInfo: AlgorithmInfo = {
   id: 'bubble',
   name: 'Bubble sort',
   description:
-    'Проходим по массиву и сравниваем соседние элементы. Если левый больше правого — меняем их местами. После каждого прохода самый большой элемент «всплывает» в конец.',
+    'Walk through the array and compare neighbouring elements. If the left one is bigger, swap them. After each pass the largest remaining element "bubbles up" to the end.',
   complexity: { best: 'O(n)', average: 'O(n²)', worst: 'O(n²)', memory: 'O(1)' },
   pseudocode: [
     'for i = 0 … n − 2',
     '  for j = 0 … n − 2 − i',
     '    if a[j] > a[j + 1]',
     '      swap(a[j], a[j + 1])',
-    '  a[n − 1 − i] на своём месте',
-    '  if не было обменов: break',
+    '  a[n − 1 − i] is in place',
+    '  if no swaps: break',
   ],
   run: bubbleSort,
 }

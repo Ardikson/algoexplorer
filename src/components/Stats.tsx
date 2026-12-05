@@ -11,15 +11,15 @@ export function Stats({ comparisons, swaps, step, total }: Props) {
   return (
     <div className="card stats">
       <div className="stat">
-        <span className="stat-label">Сравнения</span>
+        <span className="stat-label">Comparisons</span>
         <span className="stat-value stat-compare">{comparisons}</span>
       </div>
       <div className="stat">
-        <span className="stat-label">Перестановки</span>
+        <span className="stat-label">Swaps</span>
         <span className="stat-value stat-swap">{swaps}</span>
       </div>
       <div className="stat">
-        <span className="stat-label">Шаг</span>
+        <span className="stat-label">Step</span>
         <span className="stat-value">
           {step}
           <small> / {total - 1}</small>

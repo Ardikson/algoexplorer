@@ -3,6 +3,6 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [react()],
-  // для GitHub Pages: сайт будет открываться по адресу /algo-explorer/
+  // GitHub Pages serves the site from /algo-explorer/
   base: process.env.GITHUB_PAGES ? '/algo-explorer/' : '/',
 })

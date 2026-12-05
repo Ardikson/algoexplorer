@@ -7,8 +7,8 @@ export type StepKind =
   | 'early-exit'
   | 'done'
 
-// Один "кадр" анимации. Алгоритм заранее считает все кадры,
-// а плеер просто показывает их по очереди.
+// One animation "frame". The algorithm computes all frames up front,
+// and the player just shows them one by one.
 export interface SortStep {
   kind: StepKind
   array: number[]
@@ -17,7 +17,7 @@ export interface SortStep {
   comparisons: number
   swaps: number
   message: string
-  // строка псевдокода, которую подсвечиваем (-1 = ничего)
+  // pseudocode line to highlight (-1 = none)
   line: number
 }
 

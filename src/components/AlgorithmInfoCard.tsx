@@ -5,13 +5,13 @@ export function AlgorithmInfoCard({ info }: { info: AlgorithmInfo }) {
 
   return (
     <div className="card">
-      <div className="card-title">Об алгоритме</div>
+      <div className="card-title">About</div>
       <p className="muted">{info.description}</p>
       <div className="complexity">
-        <div><span>Лучший</span><b>{best}</b></div>
-        <div><span>Средний</span><b>{average}</b></div>
-        <div><span>Худший</span><b>{worst}</b></div>
-        <div><span>Память</span><b>{memory}</b></div>
+        <div><span>Best</span><b>{best}</b></div>
+        <div><span>Average</span><b>{average}</b></div>
+        <div><span>Worst</span><b>{worst}</b></div>
+        <div><span>Memory</span><b>{memory}</b></div>
       </div>
     </div>
   )

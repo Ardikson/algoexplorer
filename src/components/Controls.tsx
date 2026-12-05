@@ -26,29 +26,29 @@ export function Controls(props: Props) {
           </button>
         ) : (
           <button className="btn btn-primary" onClick={props.onPlay}>
-            <PlayIcon /> {finished ? 'Заново' : atStart ? 'Start' : 'Дальше'}
+            <PlayIcon /> {finished ? 'Restart' : atStart ? 'Start' : 'Resume'}
           </button>
         )}
         <button className="btn" onClick={props.onReset} disabled={atStart && !playing}>
           <ResetIcon /> Reset
         </button>
         <div className="btn-group">
-          <button className="btn btn-icon" onClick={props.onStepBack} disabled={atStart} title="Шаг назад (←)">
+          <button className="btn btn-icon" onClick={props.onStepBack} disabled={atStart} title="Step back (←)">
             ‹
           </button>
-          <button className="btn btn-icon" onClick={props.onStepForward} disabled={finished} title="Шаг вперёд (→)">
+          <button className="btn btn-icon" onClick={props.onStepForward} disabled={finished} title="Step forward (→)">
             ›
           </button>
         </div>
         <button className="btn btn-ghost" onClick={props.onShuffle} disabled={playing}>
-          <ShuffleIcon /> Новый массив
+          <ShuffleIcon /> New array
         </button>
       </div>
 
       <div className="sliders">
         <label className="slider">
           <span>
-            Скорость <b>{speed}</b>
+            Speed <b>{speed}</b>
           </span>
           <input
             type="range"
@@ -60,7 +60,7 @@ export function Controls(props: Props) {
         </label>
         <label className="slider">
           <span>
-            Размер массива <b>{size}</b>
+            Array size <b>{size}</b>
           </span>
           <input
             type="range"

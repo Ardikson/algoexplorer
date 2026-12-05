@@ -8,26 +8,26 @@ const finalArray = (input: number[]) => {
 }
 
 describe('bubbleSort', () => {
-  it('сортирует обычный массив', () => {
+  it('sorts a regular array', () => {
     expect(finalArray([5, 1, 4, 2, 8])).toEqual([1, 2, 4, 5, 8])
   })
 
-  it('работает с пустым массивом и одним элементом', () => {
+  it('handles empty and single-element arrays', () => {
     expect(finalArray([])).toEqual([])
     expect(finalArray([42])).toEqual([42])
   })
 
-  it('не ломает повторяющиеся значения', () => {
+  it('keeps duplicate values', () => {
     expect(finalArray([3, 1, 3, 2, 1])).toEqual([1, 1, 2, 3, 3])
   })
 
-  it('не меняет входной массив', () => {
+  it('does not mutate the input', () => {
     const input = [3, 2, 1]
     bubbleSort(input)
     expect(input).toEqual([3, 2, 1])
   })
 
-  it('на уже отсортированном массиве делает один проход без перестановок', () => {
+  it('makes one pass with no swaps on a sorted array', () => {
     const steps = bubbleSort([1, 2, 3, 4, 5])
     const last = steps[steps.length - 1]
     expect(last.comparisons).toBe(4)
@@ -35,7 +35,7 @@ describe('bubbleSort', () => {
     expect(steps.some((s) => s.kind === 'early-exit')).toBe(true)
   })
 
-  it('на обратном массиве делает максимум перестановок', () => {
+  it('makes the maximum number of swaps on a reversed array', () => {
     const n = 6
     const input = Array.from({ length: n }, (_, i) => n - i)
     const last = bubbleSort(input).at(-1)!
@@ -43,7 +43,7 @@ describe('bubbleSort', () => {
     expect(last.comparisons).toBe((n * (n - 1)) / 2)
   })
 
-  it('счётчики никогда не уменьшаются', () => {
+  it('counters never decrease', () => {
     const steps = bubbleSort(randomArray(20))
     for (let i = 1; i < steps.length; i++) {
       expect(steps[i].comparisons).toBeGreaterThanOrEqual(steps[i - 1].comparisons)
@@ -51,7 +51,7 @@ describe('bubbleSort', () => {
     }
   })
 
-  it('совпадает со встроенной сортировкой на случайных данных', () => {
+  it('matches the built-in sort on random data', () => {
     for (let run = 0; run < 200; run++) {
       const input = randomArray(1 + Math.floor(Math.random() * 40))
       const result = finalArray(input)
