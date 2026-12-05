@@ -1,0 +1,42 @@
+:root {
+  --bg: #0d0f17;
+  --surface: rgba(255, 255, 255, 0.035);
+  --surface-2: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.08);
+  --text: #e8eaf2;
+  --muted: #8b90a6;
+
+  --bar: #5b6cff;
+  --bar-top: #8b97ff;
+  --compare: #f5b84b;
+  --swap: #ff5f7e;
+  --sorted: #3ddc97;
+
+  --radius: 16px;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  color-scheme: dark;
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 500px at 10% -10%, rgba(91, 108, 255, 0.18), transparent 60%),
+    radial-gradient(700px 400px at 100% 0%, rgba(61, 220, 151, 0.08), transparent 60%),
+    var(--bg);
+}
+
+button,
+input {
+  font: inherit;
+}
